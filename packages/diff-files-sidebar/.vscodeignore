@@ -1,0 +1,13 @@
+.gitignore
+.npm-cache/**
+.tmp-*
+.vscode-test/**
+.vscode/**
+*.vsix
+node_modules/**
+out/**/*.map
+package-lock.json
+scripts/**
+src/**
+test/**
+tsconfig.json

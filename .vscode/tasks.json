@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "npm: compile - diff-files-sidebar",
+      "type": "shell",
+      "command": "npm run compile -w diff-files-sidebar",
+      "group": "build",
+      "problemMatcher": "$tsc"
+    }
+  ]
+}

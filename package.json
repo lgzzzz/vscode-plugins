@@ -1,51 +1,23 @@
 {
-  "name": "diff-open-writable",
-  "displayName": "Open Writable File from Diff",
-  "description": "Lets a keybinding open the real workspace file from a diff editor or a read-only editor, matching the editor title 'Open File' button (Git: Open File).",
-  "version": "0.0.2",
-  "publisher": "lgzzz",
+  "name": "vscode-plugins",
+  "displayName": "VS Code Plugins",
+  "description": "Monorepo for my VS Code extensions.",
+  "private": true,
+  "version": "0.0.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lgzzzz/vscode-diff-open-writable.git"
+    "url": "https://github.com/lgzzzz/vscode-plugins.git"
   },
-  "bugs": {
-    "url": "https://github.com/lgzzzz/vscode-diff-open-writable/issues"
-  },
-  "homepage": "https://github.com/lgzzzz/vscode-diff-open-writable#readme",
-  "keywords": [
-    "git",
-    "diff",
-    "keybinding",
-    "open-file"
-  ],
   "engines": {
-    "vscode": "^1.90.0"
+    "node": ">=20"
   },
-  "categories": [
-    "Other"
+  "workspaces": [
+    "packages/*"
   ],
-  "extensionKind": [
-    "workspace"
-  ],
-  "activationEvents": [
-    "onCommand:diffOpenWritable.openFile"
-  ],
-  "main": "./extension.js",
-  "contributes": {
-    "commands": [
-      {
-        "command": "diffOpenWritable.openFile",
-        "title": "Open File from Diff (Writable)",
-        "category": "Diff"
-      }
-    ],
-    "keybindings": [
-      {
-        "key": "f4",
-        "command": "diffOpenWritable.openFile",
-        "when": "(config.git.enabled && isInDiffEditor) || (editorTextFocus && activeEditorIsReadonly)"
-      }
-    ]
+  "scripts": {
+    "check": "npm run check --workspaces --if-present",
+    "compile": "npm run compile --workspaces --if-present",
+    "package": "npm run package --workspaces --if-present"
   }
 }

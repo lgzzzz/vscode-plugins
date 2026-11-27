@@ -1,41 +1,63 @@
-# Open Writable File from Diff
+# vscode-plugins
 
-让 `Git: Open File` 在 diff 编辑器或只读编辑器里通过快捷键（例如 F4）打开**工作区里的可写文件**，而不是只读的 `git:` 虚拟文档。
+个人 VS Code 扩展的 monorepo。每个扩展是 `packages/` 下的一个独立包，可以单独开发、检查、打包、安装和发布。
 
-## 为什么需要它
+## 扩展
 
-VS Code 内置 Git 扩展的 `git.openFile`：
+| 包 | 扩展 ID | 说明 |
+| --- | --- | --- |
+| [`diff-open-writable`](packages/diff-open-writable) | `lgzzz.diff-open-writable` | 在 diff 编辑器或只读编辑器里按 `F4` 打开工作区里的可写文件，而不是只读的 `git:` 虚拟文档。 |
+| [`diff-files-sidebar`](packages/diff-files-sidebar) | `local.diff-files-sidebar` | 切到 compare-with 多文件差异时自动收起左侧主侧栏，切回其他标签页时恢复。 |
 
-- 由编辑器标题栏的 **Open File** 按钮调用时，会带一个参数（diff 的 modified 资源），命令走 `arg instanceof Uri` 分支，把 `git:` URI 转成工作区文件 URI，所以打开的是可写文件。
-- 由快捷键调用时没有参数，命令走 `window.activeTextEditor.document.uri` 回退分支，拿到的是 diff 某一侧的 `git:` URI，且不会再转换，于是打开只读文档。
+> `diff-files-sidebar` 目前仍使用本地 publisher id `local.*`；如果要在市场上发布，需要先把 `packages/diff-files-sidebar/package.json` 的 `publisher` 改成 `lgzzz`，并相应更新安装/卸载命令。
 
-这个扩展注册了 `diffOpenWritable.openFile`，把当前 diff 的 modified 资源（在只读文档里则是文档自身的 URI）显式传给内置的 `git.openFile`，从而和标题栏按钮走同一条路径。
+## 开发
 
-上游问题：[microsoft/vscode#234814](https://github.com/microsoft/vscode/issues/234814)。
+需要 Node.js 20+。
+
+```bash
+npm install      # 安装所有包的依赖（npm workspaces，依赖会提升到根目录）
+npm run check    # 类型检查 / 语法检查
+npm run compile  # 编译需要构建的包（TypeScript）
+npm run package  # 把每个扩展打包成 .vsix
+```
+
+只操作某个包：
+
+```bash
+npm run package -w diff-open-writable
+npm run compile -w diff-files-sidebar
+```
+
+调试：打开仓库根目录，在「运行和调试」里选择 `Run diff-files-sidebar` 或 `Run diff-open-writable`（见 `.vscode/launch.json`）。
 
 ## 安装
 
-从源码打包并安装（需要 Node.js）：
+先打包，再安装生成的 `.vsix`：
 
 ```bash
-git clone https://github.com/lgzzzz/vscode-diff-open-writable.git
-cd vscode-diff-open-writable
-npx --yes @vscode/vsce@3 package -o diff-open-writable-0.0.2.vsix --no-dependencies
-code --install-extension diff-open-writable-0.0.2.vsix
+npm install
+npm run package
+
+code --install-extension packages/diff-open-writable/diff-open-writable-0.0.2.vsix
+code --install-extension packages/diff-files-sidebar/diff-files-sidebar-0.2.1.vsix
 ```
 
-扩展会自动贡献 F4 绑定：
+安装或更新后需要执行一次 `Developer: Reload Window`。
 
-```jsonc
-{
-  "key": "f4",
-  "command": "diffOpenWritable.openFile",
-  "when": "(config.git.enabled && isInDiffEditor) || (editorTextFocus && activeEditorIsReadonly)"
-}
+## 仓库结构
+
+```
+.
+├── package.json                 # 工作区根：npm workspaces + 公共脚本
+├── .vscode/                     # 调试每个扩展的启动配置
+└── packages/
+    ├── diff-open-writable/      # 纯 JavaScript 扩展，无构建步骤
+    └── diff-files-sidebar/      # TypeScript 扩展，编译到 out/
 ```
 
-## 卸载
+每个包都有自己的 `package.json`、`README.md`、`LICENSE` 和 `.vscodeignore`，可以单独打包发布。
 
-```bash
-code --uninstall-extension lgzzz.diff-open-writable
-```
+## 许可
+
+MIT，见 [LICENSE.txt](LICENSE.txt)。

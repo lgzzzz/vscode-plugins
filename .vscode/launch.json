@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run diff-files-sidebar",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/packages/diff-files-sidebar"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/packages/diff-files-sidebar/out/**/*.js"
+      ],
+      "preLaunchTask": "npm: compile - diff-files-sidebar"
+    },
+    {
+      "name": "Run diff-open-writable",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/packages/diff-open-writable"
+      ]
+    }
+  ]
+}

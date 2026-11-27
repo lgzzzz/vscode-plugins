@@ -1,5 +1,9 @@
 node_modules/
-*.vsix
+out/
 dist/
-.DS_Store
+*.vsix
 *.log
+*.tsbuildinfo
+.DS_Store
+.vscode-test/
+.npm-cache/
